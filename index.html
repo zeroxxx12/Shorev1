@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Shore 🌊</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar / Chat History -->
+    <aside class="sidebar" id="sidebar">
+      <h2>💬 Chat History</h2>
+      <ul id="history-list"></ul>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main">
+      <header>
+        <button id="toggle-history-btn">☰</button>
+        <h1>Chat Shore 🌊</h1>
+        <button id="new-chat-btn">➕ New Chat</button>
+      </header>
+
+      <!-- Chat messages -->
+      <div id="chat-box" class="chat-box"></div>
+      <div id="typing-indicator" class="typing-indicator">🌊 Shore is typing...</div>
+
+      <!-- Input -->
+      <footer>
+        <input id="user-input" type="text" placeholder="Type a message..." />
+        <button id="send-btn">Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

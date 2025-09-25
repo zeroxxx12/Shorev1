@@ -1,0 +1,47 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #121212; color: #eee; height: 100vh; display: flex; }
+.app { display: flex; width: 100%; height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 260px; background: #1e1e1e; color: #fff; height: 100%; position: fixed; left: 0; top: 0; transition: transform 0.3s ease; z-index: 1000; padding: 1rem; overflow-y: auto; }
+.sidebar.hidden { transform: translateX(-100%); }
+
+/* Main chat area */
+.main { flex: 1; display: flex; flex-direction: column; margin-left: 260px; transition: margin-left 0.3s ease; }
+.main.fullscreen { margin-left: 0; }
+
+/* Header */
+header { background: #1f1f1f; padding: 0.75rem; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 1.2rem; }
+header button { background: #333; border: none; color: #fff; padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; }
+header button:hover { background: #555; }
+
+/* Chat box */
+.chat-box { flex: 1; padding: 1rem; overflow-y: auto; }
+.msg { padding: 0.6rem 0.9rem; margin: 0.5rem 0; border-radius: 10px; max-width: 70%; line-height: 1.4; }
+.msg.user { background: #0d47a1; color: #fff; align-self: flex-end; }
+.msg.ai { background: #333; color: #fff; align-self: flex-start; }
+.typing-indicator { display: none; font-style: italic; padding: 0.5rem 1rem; color: #aaa; }
+
+/* Footer */
+footer { display: flex; padding: 0.5rem; background: #1f1f1f; }
+footer input { flex: 1; padding: 0.6rem; border-radius: 6px; border: none; margin-right: 0.5rem; }
+footer button { background: #0d47a1; color: #fff; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; }
+footer button:hover { background: #1565c0; }
+
+/* Sidebar list */
+.sidebar h2 { margin-bottom: 1rem; }
+.sidebar ul { list-style: none; }
+.sidebar ul li { padding: 0.5rem; border-radius: 6px; cursor: pointer; }
+.sidebar ul li.active, .sidebar ul li:hover { background: #333; }
+
+/* Responsive */
+@media (max-width: 767px) {
+  .sidebar { transform: translateX(-100%); width: 260px; }
+  .sidebar.show { transform: translateX(0); }
+  .main { margin-left: 0; }
+}
+
+/* Code styling */
+pre { background: #222; padding: 0.5rem; border-radius: 8px; display: block; overflow-x: auto; }
+code { color: #fff; font-family: monospace; }
